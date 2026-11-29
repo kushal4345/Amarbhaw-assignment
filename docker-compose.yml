@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  appl-ai-server:
+    build: .
+    container_name: appl_offline_ai
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./sample_data:/app/sample_data
+    environment:
+      - SERVER_HOST=0.0.0.0
+      - SERVER_PORT=8000
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - DATABASE_URL=sqlite:////app/data/appl_offline.db
